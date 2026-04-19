@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -47,6 +47,7 @@ export const menuAPI = {
   getCategories: (restaurantId: string) => api.get('/menu/categories', { params: { restaurantId } }),
   getMenuItems: (restaurantId: string, categoryId?: string) => 
     api.get('/menu', { params: { restaurantId, categoryId } }),
+  getPublicMenu: (slug: string) => api.get('/menu/public', { params: { slug } }),
 };
 
 export const orderAPI = {
@@ -68,6 +69,7 @@ export const adminAPI = {
   createTable: (tableData: any) => api.post('/admin/tables', tableData),
   updateTable: (id: string, tableData: any) => api.put(`/admin/tables/${id}`, tableData),
   deleteTable: (id: string) => api.delete(`/admin/tables/${id}`),
+  updateUser: (userData: any) => api.put(`/admin/users/${userData.id}`, userData),
 };
 
 export const notificationAPI = {
@@ -75,6 +77,10 @@ export const notificationAPI = {
     api.get('/notifications', { params: { restaurantId, limit, offset } }),
   markAsRead: (id: string) => api.patch(`/notifications/${id}/read`),
   getUnreadCount: (restaurantId: string) => api.get('/notifications/unread/count', { params: { restaurantId } }),
+};
+
+export const dashboardAPI = {
+  getDashboard: (restaurantId: string) => api.get('/admin/dashboard', { params: { restaurantId } }),
 };
 
 export default api;
